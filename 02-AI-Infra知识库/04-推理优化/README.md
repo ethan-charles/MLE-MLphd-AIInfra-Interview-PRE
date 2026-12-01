@@ -1,0 +1,90 @@
+# 推理优化
+
+先明确模型、输入长度、并发和延迟目标，再讨论缓存、批处理、量化、并行与服务架构。
+
+[返回知识库](../README.md)
+
+## 要能回答的问题
+
+- Prefill 与 Decode 的计算和访存行为有何差异？TTFT、TPOT、吞吐和 Goodput 怎样区分？
+- PagedAttention、Continuous Batching、Prefix Cache 与 Chunked Prefill 分别解决什么问题？
+- 量化和投机解码的收益取决于哪些条件？正确性与精度怎样检查？
+- 模型放不下或服务不达标时，如何比较 TP、PP、DP、EP 和 P/D 解耦？
+- 沿推理主循环，能否追踪请求、调度、KV 分配、模型执行与输出？
+
+## 阅读顺序与笔记
+
+### Prefill、Decode 与基础部署
+
+- [LLM推理基础](%E7%AC%AC1%E7%AB%A0-LLM%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80/1.1-LLM%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.md)
+- [vLLM快速入门](%E7%AC%AC1%E7%AB%A0-LLM%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80/1.2-vLLM%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8.md)
+- [Prefill与Decode笔记](%E7%AC%AC1%E7%AB%A0-LLM%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80/Prefill%E4%B8%8EDecode%E7%AC%94%E8%AE%B0.md)
+- [第1章-LLM推理基础](%E7%AC%AC1%E7%AB%A0-LLM%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80/%E7%AC%AC1%E7%AB%A0-LLM%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.md)
+
+### KV Cache 与调度
+
+- [PagedAttention](%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/2.1-PagedAttention.md)
+- [Continuous Batching](%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/2.2-Continuous%20Batching.md)
+- [Prefix Cache 与 RadixAttention](%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/2.3-Prefix%20Cache%20%E4%B8%8E%20RadixAttention.md)
+- [Chunked Prefill 与统一调度](%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/2.4-Chunked%20Prefill%20%E4%B8%8E%E7%BB%9F%E4%B8%80%E8%B0%83%E5%BA%A6.md)
+- [Attention 后端与图优化](%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/2.5-Attention%20%E5%90%8E%E7%AB%AF%E4%B8%8E%E5%9B%BE%E4%BC%98%E5%8C%96.md)
+- [第2章-推理引擎核心技术](%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF.md)
+
+### nano-vllm 源码
+
+- [项目全景与四层架构](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/3.1-%E9%A1%B9%E7%9B%AE%E5%85%A8%E6%99%AF%E4%B8%8E%E5%9B%9B%E5%B1%82%E6%9E%B6%E6%9E%84.md)
+- [配置入口与推理主循环](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/3.2-%E9%85%8D%E7%BD%AE%E5%85%A5%E5%8F%A3%E4%B8%8E%E6%8E%A8%E7%90%86%E4%B8%BB%E5%BE%AA%E7%8E%AF.md)
+- [模型与核心算子](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/3.3-%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%AE%97%E5%AD%90.md)
+- [KVCache与BlockManager](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/3.4-KVCache%E4%B8%8EBlockManager.md)
+- [Scheduler与连续批处理](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/3.5-Scheduler%E4%B8%8E%E8%BF%9E%E7%BB%AD%E6%89%B9%E5%A4%84%E7%90%86.md)
+- [ModelRunner引擎循环与性能](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/3.6-ModelRunner%E5%BC%95%E6%93%8E%E5%BE%AA%E7%8E%AF%E4%B8%8E%E6%80%A7%E8%83%BD.md)
+- [第3章-nano-vllm源码解读](%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB/%E7%AC%AC3%E7%AB%A0-nano-vllm%E6%BA%90%E7%A0%81%E8%A7%A3%E8%AF%BB.md)
+
+### 量化
+
+- [量化基础](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/4.1-%E9%87%8F%E5%8C%96%E5%9F%BA%E7%A1%80.md)
+- [W8A8与SmoothQuant](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/4.2-W8A8%E4%B8%8ESmoothQuant.md)
+- [Weight-only-INT4](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/4.3-Weight-only-INT4.md)
+- [KV-Cache量化](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/4.4-KV-Cache%E9%87%8F%E5%8C%96.md)
+- [FP8与NVFP4-MXFP4](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/4.5-FP8%E4%B8%8ENVFP4-MXFP4.md)
+- [量化选型与vLLM实战](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/4.6-%E9%87%8F%E5%8C%96%E9%80%89%E5%9E%8B%E4%B8%8EvLLM%E5%AE%9E%E6%88%98.md)
+- [第4章-量化](%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96/%E7%AC%AC4%E7%AB%A0-%E9%87%8F%E5%8C%96.md)
+
+### 投机解码
+
+- [投机解码核心原理](%E7%AC%AC5%E7%AB%A0-Speculative-Decoding/5.1-%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81%E6%A0%B8%E5%BF%83%E5%8E%9F%E7%90%86.md)
+- [Draft模型与无模型方案](%E7%AC%AC5%E7%AB%A0-Speculative-Decoding/5.2-Draft%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%97%A0%E6%A8%A1%E5%9E%8B%E6%96%B9%E6%A1%88.md)
+- [Medusa与EAGLE](%E7%AC%AC5%E7%AB%A0-Speculative-Decoding/5.3-Medusa%E4%B8%8EEAGLE.md)
+- [收益边界与限制](%E7%AC%AC5%E7%AB%A0-Speculative-Decoding/5.4-%E6%94%B6%E7%9B%8A%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%99%90%E5%88%B6.md)
+- [vLLM投机解码实战](%E7%AC%AC5%E7%AB%A0-Speculative-Decoding/5.5-vLLM%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81%E5%AE%9E%E6%88%98.md)
+- [第5章-Speculative-Decoding](%E7%AC%AC5%E7%AB%A0-Speculative-Decoding/%E7%AC%AC5%E7%AB%A0-Speculative-Decoding.md)
+
+### 分布式推理
+
+- [推理并行策略总览](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/6.1-%E6%8E%A8%E7%90%86%E5%B9%B6%E8%A1%8C%E7%AD%96%E7%95%A5%E6%80%BB%E8%A7%88.md)
+- [张量并行推理](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/6.2-%E5%BC%A0%E9%87%8F%E5%B9%B6%E8%A1%8C%E6%8E%A8%E7%90%86.md)
+- [流水线并行推理](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/6.3-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%B9%B6%E8%A1%8C%E6%8E%A8%E7%90%86.md)
+- [数据并行与专家并行](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/6.4-%E6%95%B0%E6%8D%AE%E5%B9%B6%E8%A1%8C%E4%B8%8E%E4%B8%93%E5%AE%B6%E5%B9%B6%E8%A1%8C.md)
+- [多节点部署](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/6.5-%E5%A4%9A%E8%8A%82%E7%82%B9%E9%83%A8%E7%BD%B2.md)
+- [vLLM分布式部署实战](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/6.6-vLLM%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E5%AE%9E%E6%88%98.md)
+- [第6章-分布式推理](%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86/%E7%AC%AC6%E7%AB%A0-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86.md)
+
+### P/D 解耦
+
+- [混合Batching的问题](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/7.1-%E6%B7%B7%E5%90%88Batching%E7%9A%84%E9%97%AE%E9%A2%98.md)
+- [解耦架构设计](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/7.2-%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.md)
+- [KV-Cache传输与Connector](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/7.3-KV-Cache%E4%BC%A0%E8%BE%93%E4%B8%8EConnector.md)
+- [Goodput与SLO感知调度](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/7.4-Goodput%E4%B8%8ESLO%E6%84%9F%E7%9F%A5%E8%B0%83%E5%BA%A6.md)
+- [解耦架构的挑战与配比](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/7.5-%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84%E7%9A%84%E6%8C%91%E6%88%98%E4%B8%8E%E9%85%8D%E6%AF%94.md)
+- [vLLM-Disaggregated-Prefill实战](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/7.6-vLLM-Disaggregated-Prefill%E5%AE%9E%E6%88%98.md)
+- [第7章-PD解耦架构](%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84/%E7%AC%AC7%E7%AB%A0-PD%E8%A7%A3%E8%80%A6%E6%9E%B6%E6%9E%84.md)
+
+### 生产部署与运维
+
+- [llama.cpp部署实践](%E7%AC%AC8%E7%AB%A0-%E7%94%9F%E4%BA%A7%E9%83%A8%E7%BD%B2%E4%B8%8E%E8%BF%90%E7%BB%B4/llama.cpp/llama.cpp%E9%83%A8%E7%BD%B2%E5%AE%9E%E8%B7%B5.md)
+- [第8章-生产部署与运维](%E7%AC%AC8%E7%AB%A0-%E7%94%9F%E4%BA%A7%E9%83%A8%E7%BD%B2%E4%B8%8E%E8%BF%90%E7%BB%B4/%E7%AC%AC8%E7%AB%A0-%E7%94%9F%E4%BA%A7%E9%83%A8%E7%BD%B2%E4%B8%8E%E8%BF%90%E7%BB%B4.md)
+
+### 端侧推理
+
+- [端侧推理基础](%E7%AC%AC9%E7%AB%A0-%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86/9.1-%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.md)
+- [第9章-端侧推理](%E7%AC%AC9%E7%AB%A0-%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86/%E7%AC%AC9%E7%AB%A0-%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.md)

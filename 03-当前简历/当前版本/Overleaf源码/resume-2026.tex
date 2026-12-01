@@ -1,0 +1,184 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+% Compile this file from its own directory (Overleaf main document: resume-2026.tex).
+% Standalone Overleaf project; edit this file for all resume content.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[a4paper,left=18mm,right=18mm,top=12mm,bottom=14mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{atbegshi}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% All fonts and the portrait are bundled, using project-relative paths.
+\newcommand{\resumeResourceRoot}{.}
+
+% Use the original fonts when available; otherwise use TeX bundle fonts.
+\IfFileExists{\resumeResourceRoot/fonts/Main/texgyretermes-regular.otf}{%
+  \setmainfont[
+    Path=\resumeResourceRoot/fonts/Main/,
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+  ]{texgyretermes}
+}{%
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf
+  ]
+}
+\IfFileExists{\resumeResourceRoot/fonts/zh_CN-Adobe/AdobeSongStd-Light.otf}{%
+  \setCJKmainfont[
+    Path=\resumeResourceRoot/fonts/zh_CN-Adobe/,
+    BoldFont=AdobeHeitiStd-Regular.otf,
+    ItalicFont=AdobeKaitiStd-Regular.otf
+  ]{AdobeSongStd-Light.otf}
+  \setCJKsansfont[Path=\resumeResourceRoot/fonts/zh_CN-Adobe/]{AdobeHeitiStd-Regular.otf}
+}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[
+    BoldFont=FandolHei-Regular.otf,
+    ItalicFont=FandolKai-Regular.otf
+  ]
+  \setCJKsansfont{FandolHei-Regular.otf}
+}
+\IfFileExists{\resumeResourceRoot/fonts/fontawesome/opentype/FontAwesome.otf}{%
+  \newfontfamily\contacticonfont[Path=\resumeResourceRoot/fonts/fontawesome/opentype/,Scale=0.85]{FontAwesome.otf}
+}{%
+  \newfontfamily\contacticonfont[Scale=0.85]{FontAwesome.otf}
+}
+\newcommand{\contacticon}[1]{{\contacticonfont\symbol{#1}}\hspace{0.35em}}
+% Match the original template's section symbols, with aligned title text.
+\newcommand{\sectionicon}[1]{\makebox[1.4em][l]{{\normalfont\contacticonfont\symbol{#1}}}}
+\hypersetup{pdftitle={陆羿辰｜个人简历},pdfauthor={陆羿辰}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\renewcommand{\baselinestretch}{1.04}
+\setlist[itemize]{leftmargin=1.25em,labelsep=.4em,itemsep=1pt,parsep=0pt,topsep=1pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\raggedright}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\newcommand{\datedline}[2]{\par\noindent #1\hfill{\small\color{black!70}#2}\par}
+
+% Experience hierarchy: employer -> indented project -> further-indented results.
+\newenvironment{experienceprojects}{%
+  \begin{itemize}[leftmargin=1.15em,label={},itemsep=5pt,topsep=4pt,parsep=0pt,partopsep=0pt]%
+}{\end{itemize}}
+\newcommand{\experienceproject}[1]{\item {\small\bfseries\color{black!80}#1}\par\nobreak}
+\newenvironment{projectresults}{%
+  \begin{itemize}[leftmargin=1.15em,label=\textbullet,labelsep=.4em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt]%
+}{\end{itemize}}
+
+
+% Compatibility macros keep the older entries intact without the old nested spacing.
+\newcommand{\resumeItem}[1]{\item #1}
+\newcommand{\resumeProjectHeading}[2]{\item{#1}\hfill{\small\color{black!70}#2}\par\nobreak}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt,label={},itemsep=3pt,topsep=1pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[label=\textbullet,itemsep=1pt,topsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+\pagestyle{empty}
+
+% Original portrait, included with the project.
+\newcommand{\resumePortrait}{%
+  \includegraphics[width=40mm]{\resumeResourceRoot/1692807825748.jpg}%
+}
+
+\begin{document}
+% Keep the portrait independent of the centered text block, flush top-right.
+\AtBeginShipoutNext{%
+  \AtBeginShipoutUpperLeftForeground{%
+    \put(0,0){\raisebox{-40mm}[0pt][0pt]{\makebox[\paperwidth][r]{\resumePortrait}}}%
+  }%
+}
+% Name and contacts share the body text's centerline and sit close to it.
+\vspace*{12mm}
+{\centering
+{\fontsize{24}{28}\selectfont\bfseries 陆羿辰（Ethan Lu）\par}
+\vspace{4pt}
+{\small
+\mbox{\contacticon{"F0E0}\href{mailto:3846262997@qq.com}{3846262997@qq.com}\quad
+\contacticon{"F09B}\href{https://github.com/ethan-charles}{github.com/ethan-charles}\quad
+\contacticon{"F095}+86 18957806314\quad
+\contacticon{"F1D7}ROCKTION\_Lkc}\par}}
+\vspace{-1pt}
+
+\section[教育背景]{\sectionicon{"F19D}教育背景}
+\datedline{\textbf{密歇根大学安娜堡分校}｜电子工程与计算机科学｜硕士｜专业前 20\%}{2023.08—2025.05}
+\datedline{\textbf{诺丁汉大学}｜计算机科学｜一级荣誉理学学士｜\textbf{专业前 10\%}}{2019.09—2023.06}
+
+\section[工作经历]{\sectionicon{"F0C3}工作经历}
+% Keep experience content inline for single-file editor compilation.
+\datedline{\textbf{理想汽车}｜编译器和算法工程师}{2025.07—至今}
+{\small\color{black!70}系统与计算群组－算力单元－算法与软件－算法分析与适配\par}
+{\small\color{black!80}自研马赫 M100 智驾平台｜OneModel／VLA／LLaDA 适配｜OTA 8.0—9.3+\par}
+% Each project owns a nested list of results; project names are not result bullets.
+\begin{experienceprojects}
+\experienceproject{LLaDA 行泊车模型适配与交付}
+\begin{projectresults}
+\item 负责行泊车模型持续适配（2025 年底起），将 PyTorch 后处理移植为 NPU 手写算子并优化性能，覆盖编译集成、部署与回归；支持 RL 多模采样、temperature 控制及确定性对齐。
+\item 牵头确定整网精度准出标准，协同 AD 算法、编译器、NPU 部署及 OS／CI 团队定位 NPU 台架实测的整网精度偏差，明确修复分工并复验；千帧验证中模型预测结果整体命中率由 \mbox{\textbf{50\% 提升至 96\%}}。
+\item 构建融合 Agent 能力的模型精度诊断工具，以 26 个历史案例校准诊断规则，集成飞书机器人，实现精度自动比对与诊断报告回传。
+\end{projectresults}
+\experienceproject{编译工具链与多平台评测}
+\begin{projectresults}
+\item 搭建并交付 ORT／TensorRT／Mach 统一评测框架，用于内部 M100／Orin／Thor 模型精度与性能对比；重构编译及 Golden 流程，测试效率提升 \textbf{80\%+}，新后端接入成本降低 \textbf{50\%}。
+\item 开发整网插点、子网切分及跨平台精度比对工具，将 \textbf{1,581} 个算子用例纳入 CI 回归。
+\item 制定 Thor 单算子／子网 Profiling 标准，实现批量评测、指标汇总与报告生成自动化。
+\end{projectresults}
+\experienceproject{Agent 主导的编译与性能优化}
+\begin{projectresults}
+\item 参与构建 Agent 主导的研发闭环，封装工具与 Skills，以仿真及实板验收驱动迭代。
+\item 优化 BEV、Swin 等视觉网络的计算图、算子融合与存储调度；相同硬件及资源配置下，BEV 关键子网时延由 67.33 ms 降至 9.76 ms（\textbf{降低 85.5\%}），输出与优化前保持 bitwise 一致。
+\end{projectresults}
+\end{experienceprojects}
+
+\par\addvspace{5pt}
+\datedline{\textbf{莱斯大学}｜研究员\quad{\small\color{black!70}导师：Lei S. Li}}{2024.06—2025.03}
+\resumeItemListStart
+    \resumeItem{开发并优化 FISTA-Net 多视图 PACT 三维重建算法，层厚方向分辨率较单次扫描最高改善 8.57 倍。}
+\resumeItemListEnd
+\par\addvspace{3pt}
+\datedline{\textbf{普渡大学}｜研究助理}{2022.06—2022.09}
+\resumeItemListStart
+    \resumeItem{构建 LSTM 奶牛酮症风险预测模型，完成数据处理与模型优化，测试集准确率 92\%。}
+\resumeItemListEnd
+\par\addvspace{3pt}
+\datedline{\textbf{宁波智能技术研究院}｜软件开发工程师}{2021.05—2022.01}
+\datedline{\textbf{零下五度信息科技有限公司}｜软件工程师实习生}{2021.02—2021.05}
+
+\section[科研项目]{\sectionicon{"F085}科研项目}
+    \resumeSubHeadingListStart
+        \resumeProjectHeading
+        {\textbf{基于生成反馈的语言模型对齐} $|$ {\footnotesize\color{black!70}RLHF, PPO, DPO, GRPO}}{2024.01—2024.05}
+        \resumeItemListStart
+            \resumeItem{基于 RLHF 优化 Phi-2 的偏好对齐，AlpacaEval 2.0 评测表现接近 Alpaca 7B。}
+        \resumeItemListEnd
+        \resumeProjectHeading
+        {\textbf{医学图像分割架构对比分析} $|$ {\footnotesize\color{black!70}Diffusion, Swin Transformer, Segmentation}}{2024.01—2024.05}
+        \resumeItemListStart
+            \resumeItem{分析 Swin Transformer 分割架构；文献对比中，BraTS Dice 较 UNETR 提升 1.1 个百分点。}
+        \resumeItemListEnd
+                        
+    \resumeSubHeadingListEnd
+
+
+\section[获奖情况]{\sectionicon{"F091}获奖情况}
+    \resumeSubHeadingListStart
+        \resumeItem{
+            国际数学建模竞赛（前 21\%）\hfill{\small\color{black!70}2022.02}
+        }
+    \resumeSubHeadingListEnd
+    
+\section[个人总结]{\sectionicon{"F085}个人总结}
+\textbf{工程能力：}C/C++, Java, Python, Haskell, MATLAB, Shell, Linux, Git, pytest, CI/CD, Codegen, Agent~Loop\par
+\textbf{模型与优化：}PyTorch, CUDA, TensorRT, NPU~Kernels, Graph~Optimization, Tracing~\&~Profiling\par
+
+\end{document}

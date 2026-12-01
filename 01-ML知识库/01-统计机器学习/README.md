@@ -1,0 +1,54 @@
+# 统计机器学习
+
+先掌握目标函数、假设与求解过程，再比较模型适用的数据和误差类型。
+
+[返回知识库](../README.md)
+
+## 要能回答的问题
+
+- 线性回归与逻辑回归分别优化什么？L1、L2 正则化如何影响参数？
+- 决策树怎样选分裂点？Bagging、Boosting、随机森林、GBDT 与 XGBoost 有什么区别？
+- KNN、K-Means、GMM、PCA 与 EM 分别解决什么问题？需要哪些假设？
+- 遇到特征尺度差异、类别不平衡和过拟合时，如何设计对照实验？
+
+## 阅读顺序与笔记
+
+### 算法流程速查
+
+- [模型算法速查](%E6%A8%A1%E5%9E%8B%E7%AE%97%E6%B3%95%E9%80%9F%E6%9F%A5.md)
+
+### 概率与信息论
+
+- [各种熵、KL散度、互信息](%E5%90%84%E7%A7%8D%E7%86%B5%E3%80%81KL%E6%95%A3%E5%BA%A6%E3%80%81%E4%BA%92%E4%BF%A1%E6%81%AF/%E5%90%84%E7%A7%8D%E7%86%B5%E3%80%81KL%E6%95%A3%E5%BA%A6%E3%80%81%E4%BA%92%E4%BF%A1%E6%81%AF.md)
+- [贝叶斯](%E8%B4%9D%E5%8F%B6%E6%96%AF/%E8%B4%9D%E5%8F%B6%E6%96%AF.md)
+
+### 线性模型与支持向量机
+
+- [logistic regression](%E5%88%86%E7%B1%BB%E6%A8%A1%E5%9E%8B1%20-%20logistic%20regression/logistic%20regression.md)
+- [SVM](%E5%88%86%E7%B1%BB%E6%A8%A1%E5%9E%8B%20-%20SVM/SVM.md)
+- [线性回归_L1L2正则](%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B1%20-%20%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92_L1L2%E6%AD%A3%E5%88%99/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92_L1L2%E6%AD%A3%E5%88%99.md)
+
+### 树模型与集成学习
+
+- [GBDT, Xgboost, Lightgbm 细节问题](GBDT%2C%20Xgboost%2C%20Lightgbm%20%E7%BB%86%E8%8A%82%E9%97%AE%E9%A2%98.md)
+- [GBDT](%E5%88%86%E7%B1%BB%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B%20-%20GBDT/GBDT.md)
+- [XGBoost](%E5%88%86%E7%B1%BB%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B%20-%20XGBoost/XGBoost.md)
+- [决策树](%E5%88%86%E7%B1%BB%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B%20-%20%E5%86%B3%E7%AD%96%E6%A0%91/%E5%86%B3%E7%AD%96%E6%A0%91.md)
+- [随机森林](%E5%88%86%E7%B1%BB%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B%20-%20%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97/%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.md)
+- [集成学习](%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0.md)
+
+### 近邻、聚类与降维
+
+- [EM算法](EM%E7%AE%97%E6%B3%95/EM%E7%AE%97%E6%B3%95.md)
+- [KNN实现与应用](KNN%E5%AE%9E%E7%8E%B0%E4%B8%8E%E5%BA%94%E7%94%A8/KNN%E5%AE%9E%E7%8E%B0%E4%B8%8E%E5%BA%94%E7%94%A8.md)
+- [PCA](PCA/PCA.md)
+- [KNN](%E5%88%86%E7%B1%BB%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B%20-%20KNN/KNN.md)
+- [无监督学习 - LDA 主题模型](%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%20-%20LDA%20%E4%B8%BB%E9%A2%98%E6%A8%A1%E5%9E%8B.md)
+- [聚类](%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%20-%20%E8%81%9A%E7%B1%BB/%E8%81%9A%E7%B1%BB.md)
+
+### 数据与特征工程
+
+- [主动学习](%E5%8D%8A%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%20-%20%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0/%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0.md)
+- [归一化](%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%20-%20%E5%BD%92%E4%B8%80%E5%8C%96/%E5%BD%92%E4%B8%80%E5%8C%96.md)
+- [筛选特征](%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%20-%20%E7%AD%9B%E9%80%89%E7%89%B9%E5%BE%81/%E7%AD%9B%E9%80%89%E7%89%B9%E5%BE%81.md)
+- [解决数据不平衡问题](%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%20-%20%E8%A7%A3%E5%86%B3%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%B9%B3%E8%A1%A1%E9%97%AE%E9%A2%98/%E8%A7%A3%E5%86%B3%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%B9%B3%E8%A1%A1%E9%97%AE%E9%A2%98.md)
